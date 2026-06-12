@@ -1,0 +1,72 @@
+
+        /* =======================================================
+           1. LAS VARIABLES (Nuestra paleta de pintura central)
+           ======================================================= */
+        :root {
+            /* Colores */
+            --color-fondo: #010111;
+            --color-caja: #1842b3;
+            --color-texto: #ffffff;
+            --color-boton: #ee5670;
+
+            /* Medidas base (Aquí vamos a jugar) */
+            --tamaño-letra-cuerpo: 1.2rem; 
+        }
+
+        /* =======================================================
+           2. APLICANDO LAS UNIDADES DE MEDIDA
+           ======================================================= */
+        
+        body {
+            font-family: sans-serif;
+            /* Usamos la variable de color */
+            background-color: var(--color-fondo); 
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Sección Principal usando VW y VH (Tamaño de pantalla) */
+        .pantalla-inicio {
+            width: 100vw;       /* Ocupa el 100% del ancho de la pantalla */
+            height: 80vh;       /* Ocupa el 80% del alto de la pantalla */
+            
+            /* Un centrado simple sin rompernos la cabeza con flex aún */
+            display: grid;
+            place-content: center; 
+        }
+
+        /* El Cartel de novedades usando Porcentajes (%) y REM */
+        .cartel-novedad {
+            background-color: var(--color-caja);
+            
+            /* Usamos % para el ancho: se adapta a pantallas grandes y chicas */
+            width: 60%; 
+            max-width: 500px; /* Para que no se estire infinito en PC */
+            margin: 0 auto;   /* Centra la caja horizontalmente */
+            
+            /* Usamos REM para espacios internos y textos */
+            padding: 2rem; 
+            font-size: var(--tamaño-letra-cuerpo);
+            
+            /* Un píxel (PX) fijo para el borde, porque no queremos que cambie */
+            border: 2px solid var(--color-boton); 
+            border-radius: 8px;
+        }
+
+        /* El Botón usando EM (Para ver la proporcionalidad) */
+        .btn-accion {
+            background-color: var(--color-boton);
+            color: white;
+            border: none;
+            cursor: pointer;
+            
+            /* Modificamos el tamaño de la letra con REM */
+            font-size: 1.5rem; 
+
+            /* ¡Magia! El padding usa EM. Si cambia la letra, cambia el botón */
+            padding: 0.5em 1.5em; 
+            margin-top: 1rem;
+            border-radius: 4px;
+        }
+    
